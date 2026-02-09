@@ -1,7 +1,3 @@
-import { NextResponse } from 'next/server';
-import { clearAuthCookie } from '@/lib/auth/session';
+import { authController } from '@/features/auth/controllers/auth.controller'
 
-export async function POST() {
-  await clearAuthCookie();
-  return NextResponse.json({ success: true });
-}
+export const POST = authController.logout
