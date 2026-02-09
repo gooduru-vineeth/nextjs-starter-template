@@ -16,5 +16,21 @@ export const navItems: NavItem[] = [
     shortcut: ['p', 'p'],
     isActive: false,
     items: []
+  },
+  {
+    title: 'Analytics',
+    url: '/dashboard/analytics',
+    icon: 'analytics',
+    shortcut: ['a', 'a'],
+    isActive: false,
+    items: []
+  },
+  {
+    title: 'Settings',
+    url: '/dashboard/settings',
+    icon: 'settings',
+    shortcut: ['s', 's'],
+    isActive: false,
+    items: []
   }
 ];
