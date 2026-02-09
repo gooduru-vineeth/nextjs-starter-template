@@ -1,5 +1,8 @@
 import { getSession } from '@/lib/auth/session';
 import { redirect } from 'next/navigation';
+import { ResumeSection } from '@/features/conversations/components/ResumeSection';
+import { RecentConversations } from '@/features/conversations/components/RecentConversations';
+import { QuickAddCard } from '@/features/conversations/components/QuickAddCard';
 
 export default async function Dashboard() {
   const session = await getSession();
@@ -9,18 +12,14 @@ export default async function Dashboard() {
   }
 
   return (
-    <main className='flex flex-1 flex-col gap-4 p-4 pt-0'>
-      <div className='flex flex-col gap-4'>
-        <h1 className='text-2xl font-bold'>Welcome!</h1>
-        <p className='text-muted-foreground'>
-          This is your dashboard. Start building your application from here.
-        </p>
+    <main className='flex flex-1 flex-col gap-6 p-4 pt-0'>
+      <div className='flex items-center justify-between'>
+        <h1 className='text-2xl font-bold'>Dashboard</h1>
       </div>
-      <div className='bg-muted/50 min-h-[50vh] flex-1 rounded-xl p-6 md:min-h-min'>
-        <p className='text-muted-foreground text-sm'>
-          Add your content here. Check out the sidebar for navigation.
-        </p>
-      </div>
+
+      <QuickAddCard />
+      <ResumeSection />
+      <RecentConversations />
     </main>
   );
 }
