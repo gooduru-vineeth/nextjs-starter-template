@@ -1,4 +1,4 @@
-import { NavItem } from '@/types';
+import { NavItem } from '@/types'
 
 export const navItems: NavItem[] = [
   {
@@ -10,6 +10,14 @@ export const navItems: NavItem[] = [
     items: []
   },
   {
+    title: 'Projects',
+    url: '/dashboard/projects',
+    icon: 'projects',
+    isActive: false,
+    shortcut: ['g', 'p'],
+    items: []
+  },
+  {
     title: 'Profile',
     url: '/dashboard/profile',
     icon: 'profile',
@@ -17,4 +25,4 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: []
   }
-];
+]

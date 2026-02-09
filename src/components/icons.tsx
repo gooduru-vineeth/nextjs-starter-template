@@ -32,10 +32,13 @@ import {
   IconLayoutKanban,
   IconBrandGithub,
   IconFolder,
+  IconFolderOpen,
   IconUsers,
   IconCrown,
   IconStar,
-  IconBox
+  IconBox,
+  IconMessageCircle,
+  IconHeadphones
 } from '@tabler/icons-react';
 
 export type Icon = React.ComponentType<IconProps>;
@@ -77,5 +80,8 @@ export const Icons = {
   pro: IconCrown,
   exclusive: IconStar,
   account: IconUserCircle,
-  profile: IconUser
+  profile: IconUser,
+  projects: IconFolderOpen,
+  conversations: IconMessageCircle,
+  listen: IconHeadphones
 };
