@@ -12,7 +12,10 @@ const baseConfig: NextConfig = {
       }
     ]
   },
-  transpilePackages: ['geist']
+  transpilePackages: ['geist'],
+  turbopack: {
+    root: __dirname
+  }
 };
 
 let configWithPlugins = baseConfig;

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
+import { usePreferencesStore } from './preferences-store';
 
 export interface AuthUser {
   id: string;
@@ -40,11 +41,13 @@ export const useAuthStore = create<AuthState & AuthActions>()(
           state.isLoading = loading;
         }),
 
-      logout: () =>
+      logout: () => {
         set((state) => {
           state.user = null;
           state.isAuthenticated = false;
-        }),
+        });
+        usePreferencesStore.getState().reset();
+      },
 
       fetchUser: async () => {
         set((state) => {
@@ -59,6 +62,7 @@ export const useAuthStore = create<AuthState & AuthActions>()(
               state.isAuthenticated = true;
               state.isLoading = false;
             });
+            usePreferencesStore.getState().fetchPreferences();
           } else {
             set((state) => {
               state.user = null;
